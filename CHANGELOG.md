@@ -5,6 +5,20 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 并且本项目遵循 [语义化版本控制](https://semver.org/lang/zh-CN/)。
 
+## [1.2.0] - 2026-12-03
+
+### 安全性
+- 移除对 AstrBot 核心 `astrbot/core/pipeline/waking_check/stage.py` 的自动扫描与源码改写
+- 移除读取 Dashboard `jwt_secret`、自行签发 JWT、调用 `/api/stat/restart-core` 的重启逻辑
+- 移除对 AstrBot 主配置 `wake_prefix` 的读写，不再向全局配置注入 `"*"`
+
+### 变更
+- 改用插件自身的 `CustomFilter` 在唤醒检查阶段设置公开事件标志，对所有已启用插件的指令生效
+- 过滤器使用最高优先级，确保先于其他插件的 `CommandFilter` 执行
+- 已被 `@`、唤醒前缀或私聊自然唤醒时不再介入，保持框架原有行为
+- 普通聊天且无指令命中时抑制默认 LLM 请求
+- 配置项精简为 `enabled`、`private_only`、`group_only`，插件卸载时关闭免唤醒状态
+
 ## [1.0.1] - 2026-06-26
 
 ### 新增

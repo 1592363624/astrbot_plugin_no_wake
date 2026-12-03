@@ -1,21 +1,16 @@
 {
     "enabled": {
-        "description": "启用免唤醒词功能",
+        "description": "启用免唤醒词功能（对所有插件生效）",
         "type": "bool",
         "default": true
     },
-    "auto_patch": {
-        "description": "启用自动补丁（AstrBot 更新后自动修补 stage.py）",
+    "private_only": {
+        "description": "仅在私聊中启用免唤醒",
         "type": "bool",
-        "default": true
+        "default": false
     },
-    "notify_admin": {
-        "description": "启用管理员通知（补丁结果发送给管理员）",
-        "type": "bool",
-        "default": true
-    },
-    "auto_restart": {
-        "description": "补丁成功后自动重启 AstrBot（需要配置 Dashboard）",
+    "group_only": {
+        "description": "仅在群聊中启用免唤醒",
         "type": "bool",
         "default": false
     }
